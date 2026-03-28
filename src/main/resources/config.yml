@@ -1,0 +1,340 @@
+# ============================================================
+#  FantasyRaces - config.yml
+# ============================================================
+#
+# ── STAT MODIFIERS (under each race's 'stats' block) ────────
+#
+#   These use Bukkit Attributes. Values are additive modifiers.
+#
+#   COMBAT:
+#     max-health                  : bonus hearts (2.0 = +1 heart). Can be negative.
+#     damage                      : attack damage bonus fraction (0.2 = +20% dmg)
+#     knockback-resistance        : 0.0 to 1.0 (1.0 = immune to knockback)
+#     attack-knockback            : knockback strength on hit
+#     explosion-knockback-resistance: resistance to explosion knockback (0.0-1.0)
+#     attack-speed                : attack speed modifier (-0.1 = 10% slower)
+#     armor                       : flat armor points bonus
+#     armor-toughness             : armor toughness bonus
+#     sweeping-damage             : sweeping attack damage ratio
+#     max-absorption              : bonus absorption hearts
+#
+#   MOVEMENT:
+#     speed                       : movement speed modifier (0.1 = +10%)
+#     scale                       : physical size (1.0=normal, 0.5=tiny, 2.0=giant)
+#                                   Min: 0.0625, Max: 16.0
+#     jump-strength               : jump height modifier (0.1 = slightly higher)
+#     gravity                     : gravity modifier (negative = floaty)
+#     step-height                 : how high the player can step up without jumping
+#     fall-damage-multiplier      : multiply fall damage (-0.5 = half damage)
+#     safe-fall-distance          : extra blocks before fall damage starts
+#     sneaking-speed              : movement speed while sneaking (0.1 = +10%)
+#     movement-efficiency         : speed through difficult terrain (soul sand etc.)
+#     water-movement-efficiency   : speed through water
+#
+#   MISC:
+#     luck                        : luck modifier, affects loot tables
+#     mining-efficiency           : bonus mining speed for correct tools
+#     submerged-mining-speed      : mining speed underwater
+#     oxygen-bonus                : bonus oxygen ticks underwater
+#     block-break-speed           : block break speed multiplier
+#     block-reach                 : block interaction range bonus (blocks)
+#     entity-reach                : entity interaction range bonus (blocks)
+#     burning-time                : how long entity burns after ignition
+#
+# ── POTION EFFECTS (for 'passives' and condition 'effect') ──
+#
+#   Use 'type: EFFECT_NAME' and optionally 'amp: N' (0=level I, 1=level II)
+#   All vanilla Minecraft potion effects are supported.
+#
+#   BENEFICIAL:
+#     SPEED               : move faster
+#     HASTE               : mine/attack faster
+#     STRENGTH            : deal more melee damage
+#     JUMP_BOOST          : jump higher
+#     REGENERATION        : heal over time  (alias: REGEN)
+#     RESISTANCE          : take less damage
+#     FIRE_RESISTANCE     : immune to fire/lava
+#     WATER_BREATHING     : breathe underwater
+#     INVISIBILITY        : invisible to mobs/players
+#     NIGHT_VISION        : see in the dark
+#     HEALTH_BOOST        : extra max health (temporary)
+#     ABSORPTION          : absorb damage with extra hearts
+#     SATURATION          : never hungry
+#     GLOWING             : outline visible through walls
+#     LEVITATION          : float upward
+#     LUCK                : better loot table rolls
+#     SLOW_FALLING        : fall slowly, no fall damage
+#     CONDUIT_POWER       : underwater haste + water breathing + night vision
+#     DOLPHINS_GRACE      : swim faster
+#     HERO_OF_THE_VILLAGE : villager discounts
+#     WIND_CHARGED        : releases wind burst on hurt (1.21+)
+#     WEAVING             : leaves cobweb trail (1.21+)
+#     OOZING              : splits into slimes on death (1.21+)
+#     INFESTED            : spawns silverfish when hurt (1.21+)
+#
+#   HARMFUL:
+#     SLOWNESS            : move slower
+#     MINING_FATIGUE      : mine/attack slower
+#     NAUSEA              : wobbly screen
+#     BLINDNESS           : cannot see far
+#     HUNGER              : drains food faster
+#     WEAKNESS            : deal less melee damage
+#     POISON              : damage over time (won't kill)
+#     WITHER              : damage over time (can kill)
+#     LEVITATION          : float uncontrollably (harmful use)
+#     UNLUCK              : worse loot table rolls
+#     DARKNESS            : pulsing darkness effect
+#     BAD_OMEN            : triggers raid on village entry
+#     TRIAL_OMEN          : trial chamber effect (1.21+)
+#     RAID_OMEN           : triggers raid (1.21+)
+#
+# ── CONDITIONS ───────────────────────────────────────────────
+#
+#   Conditions apply effects based on environment state.
+#   Use 'trigger' for one condition or 'triggers' for AND logic
+#   (ALL listed triggers must be true).
+#
+#   TRIGGERS:
+#     BELOW_Y        : player Y < value
+#     ABOVE_Y        : player Y > value
+#     IS_DAYTIME     : between sunrise and sunset
+#     IS_NIGHTTIME   : between sunset and sunrise
+#     IN_WATER       : submerged in water
+#     ON_FIRE        : currently burning
+#     IN_NETHER      : in the nether dimension
+#     IN_END         : in the end dimension
+#     IN_OVERWORLD   : in the overworld
+#     IN_COLD_BIOME  : in a frozen/snowy biome
+#     IN_BIOME       : in one of the listed biomes
+#                      biomes: [DESERT, BADLANDS, SAVANNA]
+#     WORLD_NAME     : in the named world
+#                      world: world_nether
+#
+#   Compound AND example (blind only above Y 60 AND daytime):
+#     - triggers: [ABOVE_Y, IS_DAYTIME]
+#       value: 60
+#       effect: BLINDNESS
+#
+#   SPECIAL-EFFECT (physical effects, no potion):
+#     SET_ON_FIRE    : sets player on fire (respects fire resistance)
+#     FREEZE         : applies full freeze ticks (frostbite visual)
+#     EXTINGUISH     : extinguishes fire
+#     DAMAGE         : deals damage every tick
+#                      damage: 1.0  (half-hearts per 2 seconds)
+#
+#   A condition can mix 'effect', 'special-effect', and 'damage' freely.
+#
+# ── LUCKPERMS ────────────────────────────────────────────────
+#   luckperms-group: race_human
+#   Player is added to this group on race select, removed on change.
+#
+# ============================================================
+
+settings:
+  allow-reselect: true
+  reselect-cooldown: 86400  # 24 hours in seconds (0 to disable)
+  default-race: human        # race assigned on first join (use 'none' to prompt)
+  broadcast-on-select: true  # announce race choice to server?
+  luckperms-sync: true       # enable LuckPerms group syncing?
+
+messages:
+  prefix: "&8[&6Races&8] &r"
+  selected: "&aYou are now a &e{race}&a!"
+  already-selected: "&cYou are already a &e{race}&c!"
+  cooldown: "&cYou must wait &e{time}&c before changing your race again."
+  unknown-race: "&cUnknown race: &e{race}&c. Use &f/race list&c to see available races."
+  no-permission: "&cYou don't have permission to do that."
+  race-info-header: "&6--- &e{race} &6---"
+  race-info-lp-group: "&7LuckPerms Group: &f{group}"
+  reload-success: "&aFantasyRaces reloaded successfully."
+  set-success: "&aSet &e{player}&a's race to &e{race}&a."
+  reset-success: "&aReset &e{player}&a's race."
+  broadcast-select: "&e{player} &ahas chosen the &e{race} &arace!"
+
+# ============================================================
+#  RACE DEFINITIONS
+# ============================================================
+
+races:
+
+  human:
+    display-name: "&fHuman"
+    description: "Adaptable and resilient. No special traits, but no weaknesses."
+    icon: PLAYER_HEAD
+    luckperms-group: "race_human"
+    stats:
+      max-health: 0
+      speed: 0.0
+      damage: 0.0
+      knockback-resistance: 0.0
+      scale: 1.0
+    passives: []
+    conditions:
+      - trigger: IN_NETHER
+        special-effect: SET_ON_FIRE   # humans burn in the nether
+
+  elf:
+    display-name: "&aElf"
+    description: "Graceful forest dwellers with keen sight and swift movement."
+    icon: ARROW
+    luckperms-group: "race_elf"
+    stats:
+      max-health: -2       # 9 hearts — slightly fragile
+      speed: 0.05          # 5% faster
+      damage: 0.0
+      knockback-resistance: 0.0
+      scale: 0.9           # slightly slender/shorter than humans
+    passives:
+      - type: NIGHT_VISION
+    conditions:
+      - trigger: IS_NIGHTTIME
+        effect: HASTE
+        amp: 0             # Haste I at night
+      - trigger: IN_NETHER
+        special-effect: SET_ON_FIRE   # elves burn in the nether
+
+  dwarf:
+    display-name: "&6Dwarf"
+    description: "Stout and mighty underground miners with iron resilience."
+    icon: IRON_PICKAXE
+    luckperms-group: "race_dwarf"
+    stats:
+      max-health: 4        # 12 hearts
+      speed: -0.03         # slightly slower
+      damage: 0.1          # +10% melee damage
+      knockback-resistance: 0.2
+      scale: 0.7           # short and stout
+    passives:
+      - type: HASTE
+        amp: 0
+    conditions:
+      - trigger: BELOW_Y
+        value: 30
+        effect: STRENGTH
+        amp: 0             # Strength I underground
+      - trigger: ABOVE_Y
+        value: 100
+        effect: WEAKNESS
+        amp: 0             # Weakness above ground (sunlight sensitivity)
+      - trigger: IN_NETHER
+        special-effect: SET_ON_FIRE   # dwarves burn in the nether
+
+  orc:
+    display-name: "&2Orc"
+    description: "Brutal warriors with immense strength but poor defense against magic."
+    icon: IRON_SWORD
+    luckperms-group: "race_orc"
+    stats:
+      max-health: 6        # 13 hearts
+      speed: 0.0
+      damage: 0.25         # +25% damage
+      knockback-resistance: 0.1
+      scale: 1.3           # big and imposing
+    passives:
+      - type: REGEN
+        amp: 0
+    conditions:
+      - trigger: ON_FIRE
+        effect: STRENGTH
+        amp: 1             # Strength II when burning (berserk)
+      - trigger: IN_NETHER
+        special-effect: SET_ON_FIRE   # orcs burn in the nether
+
+  undead:
+    display-name: "&5Undead"
+    description: "Risen from death. Immune to fire but cursed by sunlight."
+    icon: BONE
+    luckperms-group: "race_undead"
+    stats:
+      max-health: 0
+      speed: 0.0
+      damage: 0.0
+      knockback-resistance: 0.0
+      scale: 1.0           # same as human
+    passives:
+      - type: FIRE_RESISTANCE
+      - type: WATER_BREATHING
+    conditions:
+      - trigger: IS_DAYTIME
+        effect: WEAKNESS
+        amp: 0
+      - trigger: IS_DAYTIME
+        effect: SLOWNESS
+        amp: 0
+      - trigger: IS_NIGHTTIME
+        effect: STRENGTH
+        amp: 0
+      - trigger: IS_NIGHTTIME
+        effect: NIGHT_VISION
+      - trigger: IN_NETHER
+        special-effect: SET_ON_FIRE   # undead burn in the nether
+
+  deep_dweller:
+    display-name: "&1Deep Dweller"
+    description: "Creatures of the void. Thrive underground, suffer in light."
+    icon: SCULK
+    luckperms-group: "race_deepdweller"
+    stats:
+      max-health: 2
+      speed: 0.0
+      damage: 0.15
+      knockback-resistance: 0.0
+      scale: 0.8           # slightly smaller, adapted to tight cave spaces
+    passives:
+      - type: NIGHT_VISION
+    conditions:
+      - trigger: BELOW_Y
+        value: 0           # Y < 0 = deep dark level
+        effect: STRENGTH
+        amp: 1
+      - trigger: BELOW_Y
+        value: 0
+        effect: HASTE
+        amp: 1
+      # Compound condition: ABOVE_Y AND IS_DAYTIME — blind only in daylight above ground
+      - triggers: [ABOVE_Y, IS_DAYTIME]
+        value: 60
+        effect: BLINDNESS
+        amp: 0
+      # Compound condition: ABOVE_Y AND IS_DAYTIME — also darkness effect
+      - triggers: [ABOVE_Y, IS_DAYTIME]
+        value: 60
+        effect: DARKNESS
+        amp: 0
+      # Slowness above ground regardless of time
+      - trigger: ABOVE_Y
+        value: 60
+        effect: SLOWNESS
+        amp: 0
+      - trigger: IN_NETHER
+        special-effect: SET_ON_FIRE
+
+  tiefling:
+    display-name: "&4Tiefling"
+    description: "Touched by infernal flame. Born of the nether, but cursed by the cold."
+    icon: BLAZE_POWDER
+    luckperms-group: "race_tiefling"
+    stats:
+      max-health: 2        # 11 hearts — slightly tougher
+      speed: 0.0
+      damage: 0.1          # +10% damage
+      knockback-resistance: 0.0
+      scale: 1.05          # slightly taller than humans
+    passives:
+      - type: FIRE_RESISTANCE  # immune to fire damage by nature
+    conditions:
+      # Tieflings THRIVE in the nether — they do NOT burn
+      - trigger: IN_NETHER
+        effect: STRENGTH
+        amp: 0             # Strength I in the nether
+      - trigger: IN_NETHER
+        effect: HASTE
+        amp: 0             # Haste I in the nether
+      # Tieflings SUFFER in cold biomes — they freeze AND take frostbite damage
+      - trigger: IN_COLD_BIOME
+        special-effect: FREEZE
+        effect: SLOWNESS
+        amp: 0             # slowed by the cold
+      - trigger: IN_COLD_BIOME
+        special-effect: DAMAGE
+        damage: 1.0        # 1.0 = half a heart every 2 seconds (configurable)
